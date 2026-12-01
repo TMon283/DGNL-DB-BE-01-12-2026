@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import vn.rikkei.cinemabox.movie.MovieService;
 
 import java.util.List;
 
@@ -11,17 +12,24 @@ import java.util.List;
 @RequestMapping("/api/movies")
 public class ShowtimeController {
     private final ShowtimeService showtimeService;
+    private final MovieService movieService;
 
-    public ShowtimeController(ShowtimeService showtimeService) {
+    public ShowtimeController(ShowtimeService showtimeService, MovieService movieService) {
         this.showtimeService = showtimeService;
+        this.movieService = movieService;
     }
 
     @GetMapping("/{movieId}/showtimes")
     public List<ShowtimeResponse> getShowtimesByMovieId(@PathVariable Long movieId) {
         List<Showtime> showtimes = showtimeService.getShowtimesByMovieId(movieId);
-        return showtimes.stream()
-                .map(s -> ShowtimeResponse.from(s, s.getRoom()))
-                .toList();
-
+        if (showtimes.isEmpty() && movieService.getById(movieId) != null) {
+            return List.of();
+        } else if (showtimes.isEmpty()) {
+            throw new RuntimeException("Movie not found with id: " + movieId);
+        } else {
+            return showtimes.stream()
+                    .map(showtime -> ShowtimeResponse.from(showtime, showtime.getRoom()))
+                    .toList();
+        }
     }
 }

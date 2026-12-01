@@ -4,4 +4,4 @@ FROM showtimes AS s
 JOIN rooms AS r ON s.room_id = r.id
 GROUP BY r.room
 HAVING COUNT(s.id) > 1
-ORDER BY so_suat DESC, room_name ASC
+ORDER BY so_suat DESC, room_name ASC;
