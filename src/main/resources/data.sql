@@ -48,7 +48,7 @@ INSERT INTO customers (full_name, email, phone, member_level, created_at) VALUES
 INSERT INTO bookings (customer_id, showtime_id, quantity, total_amount, status, payment_ref, created_at) VALUES
   (1, 1, 2, 216000, 'CONFIRMED', 'PAY-SEED-1', '2026-11-20 10:00:00'),
   (1, 3, 1, 67500, 'CONFIRMED', 'PAY-SEED-2', '2026-11-21 11:00:00'),
-  (1, 2, 2, 180000, 'CANCEx1LLED', NULL, '2026-11-21 12:00:00'),
+  (1, 2, 2, 180000, 'CANCELLED', NULL, '2026-11-21 12:00:00'),
   (2, 1, 4, 480000, 'CONFIRMED', 'PAY-SEED-4', '2026-11-22 09:30:00'),
   (2, 5, 2, 150000, 'CONFIRMED', 'PAY-SEED-5', '2026-11-22 10:15:00'),
   (3, 4, 3, 324000, 'CONFIRMED', 'PAY-SEED-6', '2026-11-23 08:00:00'),

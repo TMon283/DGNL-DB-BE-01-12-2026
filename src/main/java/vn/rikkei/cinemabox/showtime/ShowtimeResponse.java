@@ -1,13 +1,18 @@
 package vn.rikkei.cinemabox.showtime;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import java.time.LocalDateTime;
+
+/** DTO một suất chiếu của phim: đúng 5 trường. */
 public record ShowtimeResponse(
-    Long id,
-    String roomName,
-    String startTime,
-    Long price,
-    Integer availableSeats
-) {
-    public static ShowtimeResponse from(Showtime s, Room r) {
-        return new ShowtimeResponse(s.getId(), r.getName(), s.getStartTime().toString(), s.getPrice(), s.getAvailableSeats());
+        Long id,
+        String roomName,
+        @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss") LocalDateTime startTime,
+        Long price,
+        Integer availableSeats) {
+
+    public static ShowtimeResponse from(Showtime s) {
+        return new ShowtimeResponse(s.getId(), s.getRoom().getName(), s.getStartTime(),
+                s.getPrice(), s.getAvailableSeats());
     }
 }
